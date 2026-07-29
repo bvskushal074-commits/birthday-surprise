@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Surprise For My Best Friend ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:linear-gradient(-45deg,#050816,#0d1b3d,#101935,#060b17);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+overflow-x:hidden;
+font-family:'Poppins',sans-serif;
+color:white;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.star{
+position:fixed;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:.2;}
+to{opacity:1;transform:scale(2);}
+}
+
+.container{
+width:90%;
+max-width:900px;
+margin:auto;
+padding:60px 20px;
+text-align:center;
+}
+
+h1{
+font-family:'Dancing Script',cursive;
+font-size:70px;
+color:#ffd369;
+animation:fade 2s ease;
+text-shadow:0 0 20px gold;
+}
+
+.subtitle{
+margin-top:10px;
+font-size:20px;
+opacity:.8;
+animation:fade 3s;
+}
+
+.card{
+margin-top:50px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(12px);
+padding:35px;
+border-radius:25px;
+box-shadow:0 0 35px rgba(255,255,255,.15);
+animation:up 2s ease;
+}
+
+.message{
+font-size:22px;
+line-height:2;
+text-align:left;
+white-space:pre-wrap;
+}
+
+.cursor{
+display:inline-block;
+width:3px;
+background:white;
+animation:blink .8s infinite;
+}
+
+@keyframes blink{
+50%{opacity:0;}
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(-40px);}
+to{opacity:1;}
+}
+
+@keyframes up{
+from{opacity:0;transform:translateY(60px);}
+to{opacity:1;}
+}
+
+.memory{
+margin-top:60px;
+font-family:'Dancing Script';
+font-size:48px;
+color:#7ef9ff;
+text-shadow:0 0 15px cyan;
+animation:fade 3s;
+}
+
+.end{
+margin-top:90px;
+font-size:32px;
+letter-spacing:8px;
+color:#ffd369;
+font-weight:bold;
+text-shadow:0 0 20px gold;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.05);
+}
+}
+
+.heart{
+position:fixed;
+bottom:-50px;
+font-size:25px;
+animation:float 10s linear infinite;
+opacity:.7;
+}
+
+@keyframes float{
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+button{
+margin-top:30px;
+padding:15px 35px;
+border:none;
+border-radius:50px;
+font-size:18px;
+background:#ffd369;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.hidden{
+display:none;
+}
+/* ---------- PHOTO ANIMATIONS ---------- */
+
+.photo{
+width:100%;
+max-width:700px;
+border-radius:20px;
+margin:35px auto;
+display:block;
+box-shadow:0 0 35px rgba(255,255,255,.25);
+opacity:0;
+transform:scale(.9);
+transition:2s;
+}
+
+.show{
+opacity:1;
+transform:scale(1);
+animation:zoom 18s infinite alternate;
+}
+
+@keyframes zoom{
+from{transform:scale(1);}
+to{transform:scale(1.08);}
+}
+
+.quote{
+font-size:28px;
+margin:30px;
+font-family:'Dancing Script',cursive;
+color:#ffd369;
+opacity:0;
+transition:2s;
+text-shadow:0 0 20px gold;
+}
+
+.showQuote{
+opacity:1;
+}
+
+.fade{
+animation:fadeIn 2s forwards;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.firework{
+position:fixed;
+width:6px;
+height:6px;
+border-radius:50%;
+background:white;
+animation:explode 1.5s linear infinite;
+}
+
+@keyframes explode{
+
+0%{
+transform:scale(.2);
+opacity:1;
+}
+
+100%{
+transform:translate(var(--x),var(--y)) scale(3);
+opacity:0;
+}
+
+}
+
+.finalText{
+
+font-size:55px;
+
+font-family:'Dancing Script',cursive;
+
+margin-top:60px;
+
+color:#7ef9ff;
+
+text-shadow:0 0 30px cyan;
+
+display:none;
+
+}
+@keyframes float{
+from{
+transform:translateY(0);
+opacity:.8;
+}
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+</style>
+
+</head>
+<body>
+
+
+
+<div id="stars"></div>
+
+<div class="container">
+
+<h1>🎂 Happy Birthday Buddy ❤️</h1>
+
+<p class="subtitle">
+A small gift filled with memories...
+</p>
+
+<button onclick="start()">Open Your Surprise ✨</button>
+
+<div class="card hidden" id="card">
+
+<img src="group.jpg" id="group" class="photo">
+
+<div class="quote" id="quote1">
+"This wasn't just a group...
+It was a family. ❤️"
+</div>
+
+<div id="text" class="message"></div>
+
+<img src="us.jpg" id="us" class="photo">
+
+<div class="quote" id="quote2">
+"Brothers by choice.
+Friends by fate.
+Memories forever."
+</div>
+
+<div class="memory">
+Some friendships never grow old...
+</div>
+
+<div class="finalText" id="final">
+🎂 Happy Birthday Buddy ❤️
+</div>
+
+<div class="end">
+— Silent Witness —
+</div>
+
+<audio id="bgmusic" autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+</div>
+
+<script>
+
+for(let i=0;i<200;i++){
+let s=document.createElement("div");
+s.className="star";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+s.style.animationDelay=Math.random()*5+"s";
+document.body.appendChild(s);
+}
+
+for(let i=0;i<35;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=6+Math.random()*8+"s";
+h.style.animationDelay=Math.random()*5+"s";
+document.body.appendChild(h);
+}
+
+const msg=`Hey buddy,
+
+How's life going? I hope everything is going well.
+
+I really miss the days when we were classmates—more importantly, benchmates. Sometimes I wish we could become kids again, sitting right next to each other in class, making fun of everyone, sharing endless gossip, and laughing without worrying about tomorrow.
+
+I wish we could go back to the time when we were all truly happy. If I had one wish, it would be to return to 2022 and become a 10th-standard student again.
+
+One of my favorite memories is how you trusted me enough to ride your bike when you wouldn't let anyone else do it. I'll never forget our rides to Mahanandi. Those moments are priceless.
+
+Whenever I think about you, Abhi, Guru, and Mohith, I realize that our 10th-class days were the best part of my life. Those memories will stay in my heart forever.
+
+On your birthday, I have only one wish for you...
+
+Don't stress too much.
+Enjoy every moment.
+Feel the breeze.
+Smile often.
+Keep chasing your dreams.
+
+May your future be filled with happiness, success, good health, and unforgettable memories.
+
+Happy Birthday, my dear friend.
+
+No matter where life takes us...
+
+You'll always be one of the best chapters of my life. ❤️`;
+
+function start(){
+
+document.querySelector("button").style.display="none";
+
+document.getElementById("card").classList.remove("hidden");
+
+document.getElementById("bgmusic").play();
+
+let group=document.getElementById("group");
+let us=document.getElementById("us");
+
+let q1=document.getElementById("quote1");
+let q2=document.getElementById("quote2");
+
+group.classList.add("show");
+
+setTimeout(()=>{
+q1.classList.add("showQuote");
+},1500);
+
+setTimeout(()=>{
+
+group.style.display="none";
+q1.style.display="none";
+
+typeMessage();
+
+},7000);
+
+function typeMessage(){
+
+let i=0;
+
+function typing(){
+
+if(i<msg.length){
+
+document.getElementById("text").innerHTML=
+msg.substring(0,i)+"<span class='cursor'></span>";
+
+i++;
+
+setTimeout(typing,35);
+
+}else{
+
+showEnding();
+
+}
+
+}
+
+typing();
+
+}
+
+function showEnding(){
+
+us.classList.add("show");
+
+q2.classList.add("showQuote");
+
+setTimeout(()=>{
+
+document.getElementById("final").style.display="block";
+
+fireworks();
+
+},5000);
+
+}
+
+}
+
+
+
+function fireworks(){
+
+for(let i=0;i<120;i++){
+
+let f=document.createElement("div");
+
+f.className="firework";
+
+f.style.left=Math.random()*100+"vw";
+
+f.style.top=Math.random()*100+"vh";
+
+f.style.setProperty("--x",(Math.random()*250-125)+"px");
+
+f.style.setProperty("--y",(Math.random()*250-125)+"px");
+
+f.style.background=
+`hsl(${Math.random()*360},100%,70%)`;
+
+document.body.appendChild(f);
+
+setTimeout(()=>{
+
+f.remove();
+
+},1500);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
